@@ -9,7 +9,7 @@ changes:
   description: Sorted CSR addresses deterministically and replaced the non-deterministic builtin hash() in _config_hash with a SHA-256 digest to prevent spurious databag, secret, and configuration updates across hook invocations.
   urls:
     pr:
-      - ""
+      - https://github.com/canonical/traefik-k8s-operator/pull/804
     related_doc:
     related_issue: https://github.com/canonical/traefik-k8s-operator/issues/738
   visibility: public

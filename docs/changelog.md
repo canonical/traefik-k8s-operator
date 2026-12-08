@@ -8,6 +8,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 Each revision is versioned by the date of the revision.
 
+## 2026-12-07
+
+- Sorted CSR addresses deterministically and replaced Python's process-salted `hash()`
+  in `_config_hash` with a SHA-256 digest to prevent unnecessary Juju databag, secret,
+  and configuration updates across hook executions.
+
 ## 2026-10-19
 
 - Moved the documentation tooling to the centrally managed `platform-engineering-documentation-files` Copier template and added a scheduled workflow that keeps it in sync. There is no change to the charm.
