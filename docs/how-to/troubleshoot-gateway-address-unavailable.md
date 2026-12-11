@@ -172,6 +172,8 @@ For example, `curl http://10.70.43.245/cos-catalogue/`.
 
 This command should return a long HTML code block if everything works as expected.
 
+If Traefik now has an address but requests still fail, see {ref}`how_to_troubleshoot_reachability`.
+
 (gateway_getting_help)=
 
 ## Getting help

@@ -10,7 +10,8 @@ After integrating Traefik to your charm, you may encounter reachability errors s
 ## Overview
 
 These errors usually mean that Traefik cannot reach your workload, or cannot serve it at the URL
-you expect. This guide goes through the most common causes, in this order:
+you expect. If Traefik has no external address at all, see
+{ref}`how_to_troubleshoot_gateway_address_unavailable` first. This guide goes through the most common causes, in this order:
 
 1. {ref}`The workload is correctly exposed <reachability_exposed>`
 2. {ref}`The ingress path prefix is handled correctly <reachability_prefix>`

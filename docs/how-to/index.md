@@ -22,7 +22,9 @@ traffic to your applications and protect exposed endpoints.
 
 ## Troubleshooting
 
-This section contains how-to guides for troubleshooting actions during normal operation.
+This section contains how-to guides for troubleshooting actions during normal operation. If Traefik
+has no external address, start with the "Gateway Address Unavailable" guide. If Traefik has an
+address but requests fail, go to the reachability guide.
 
 * {ref}`Troubleshoot "Gateway Address Unavailable" <how_to_troubleshoot_gateway_address_unavailable>`
 * {ref}`Troubleshoot reachability <how_to_troubleshoot_reachability>`
