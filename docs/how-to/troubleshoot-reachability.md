@@ -5,6 +5,7 @@
 After integrating Traefik to your charm, you may encounter reachability errors such as:
 
 - Internal server error
+- 502 Bad Gateway
 - 404 page not found
 
 ## Overview
@@ -58,16 +59,13 @@ By default, Traefik uses deterministic paths to all proxied endpoints, such as `
 
 A `404 page not found` or broken links and assets usually mean that the workload doesn't know
 about this prefix. To check whether the workload serves under the prefix, request it from inside
-its own container, bypassing Traefik:
+the pod, bypassing Traefik. Use the charm container, which usually has `curl` (the workload
+container often doesn't) and shares `localhost` with the workload:
 
 ```bash
-juju ssh --container <workload container> <app>/0 bash
+juju ssh <app>/0 bash
 curl -i http://localhost:<workload port>/<model_name>-<app_name>/
 ```
-
-If the workload container doesn't have `curl`, run the command from the charm container
-(`juju ssh <app>/0`) instead. The container's `localhost` is shared with the workload, so the same
-URL works.
 
 Compare the result with the request without the prefix:
 
@@ -77,8 +75,10 @@ curl -i http://localhost:<workload port>/
 
 - If the request with the prefix succeeds, the workload serves under the prefix. The problem is
   elsewhere: continue with the next causes.
-- If only the request without the prefix succeeds, the workload doesn't know about the prefix.
-  Either configure the workload to serve under it, or have the charm ask Traefik to strip it.
+- If only the request without the prefix succeeds, the workload doesn't know about the prefix. This
+  is expected when the charm sets `strip_prefix`, because Traefik removes the prefix before
+  forwarding. If requests through Traefik still return a `404`, either configure the workload to
+  serve under the prefix, or have the charm ask Traefik to strip it.
 
 If you don't maintain the charm, report the problem to its maintainers. If you do, either
 configure the workload with the prefix or set the `strip_prefix` argument of the ingress
@@ -111,21 +111,26 @@ certificate provider is integrated with it. Ask the charm's maintainers if it do
 
 To avoid using `insecureSkipVerify` in Traefik configuration, Traefik must trust the CA that signed the proxied app's certificate.
 
-Shell into the Traefik workload container to confirm:
+Traefik trusts the CAs in the container's system certificate store, which the charm updates with the
+CAs it receives. Shell into the Traefik workload container and check that the certificate presented
+by the workload verifies against it:
 
 ```{terminal}
 juju ssh --container traefik trfk/0 bash
 
-root@trfk-0:/# cat /opt/traefik/juju/juju_ingress_ingress_48_am.yaml | grep -E "url|cert"
-      - /opt/traefik/juju/ca.cert
+root@trfk-0:/# grep url /opt/traefik/juju/juju_ingress_ingress_48_am.yaml
         - url: https://am-0.am-endpoints.welcome-k8s.svc.cluster.local:9093
-root@trfk-0:/# curl --capath /opt/traefik/juju \
-    --cacert /opt/traefik/juju/ca.cert \
-    https://am-0.am-endpoints.welcome-k8s.svc.cluster.local:9093/welcome-k8s-am/-/ready
-OK
+root@trfk-0:/# echo | openssl s_client -connect am-0.am-endpoints.welcome-k8s.svc.cluster.local:9093 \
+    2>&1 | grep Verification
+Verification: OK
 ```
 
-If the request fails with a certificate verification error, Traefik doesn't trust the CA. DNS, connectivity, or HTTP errors indicate a different problem; inspect the `curl` error and Traefik log before changing the certificate integration. Integrate Traefik with the same certificate provider as the workload, or provide the CA to Traefik with the `receive-ca-cert` relation. See {ref}`explanation_tls` if you need background on how Traefik handles TLS.
+If the output is `Verification error: unable to get local issuer certificate` (return code 20),
+Traefik doesn't trust the CA. Other errors, for example `Name or service not known` or `connection
+refused`, indicate a different problem: DNS or connectivity. Check the Traefik log before changing the
+certificate integration. If Traefik doesn't trust the CA, integrate it with the same certificate
+provider as the workload, or provide the CA to Traefik with the `receive-ca-cert` relation. See
+{ref}`explanation_tls` if you need background on how Traefik handles TLS.
 
 (reachability_logs)=
 

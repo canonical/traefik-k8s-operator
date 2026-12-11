@@ -51,7 +51,8 @@ Confirm that Traefik was deployed without `trust` by checking that the Traefik u
 and that `juju debug-log` shows the error
 `Insufficient permissions to reconcile the LoadBalancer service, is the charm deployed with --trust?`.
 
-Fix it by granting trust. The charm then reconciles the service on the next event:
+Fix it by granting trust. The charm then reconciles the service on the next event. The unit can
+stay `blocked` for a few minutes, until the next `update-status` event:
 
 ```bash
 juju trust <traefik> --scope=cluster
