@@ -11,15 +11,17 @@ After integrating Traefik to your charm, you may encounter reachability errors s
 
 These errors usually mean that Traefik cannot reach your workload, or cannot serve it at the URL
 you expect. If Traefik has no external address at all, see
-{ref}`how_to_troubleshoot_gateway_address_unavailable` first. This guide goes through the most common causes, in this order:
+{ref}`how_to_troubleshoot_gateway_address_unavailable` first.
+
+This guide goes through the most common causes, in this order:
 
 1. {ref}`The workload is correctly exposed <reachability_exposed>`
 2. {ref}`The ingress path prefix is handled correctly <reachability_prefix>`
 3. {ref}`The workload's certificate has the correct SAN DNS <reachability_san>`
 4. {ref}`Traefik trusts the CA that signed the workload's certificate <reachability_ca>`
-5. {ref}`Inspect Traefik's log <reachability_logs>`
 
-Steps 3 and 4 apply only if your workload serves HTTPS. If you develop the charm, see
+Steps 3 and 4 apply only if your workload serves HTTPS. If none of these causes explains the
+failure, {ref}`inspect Traefik's log <reachability_logs>`. If you develop the charm, see
 {ref}`how_to_integrate` for how to make your workload reachable behind Traefik. If none of these
 steps help, see {ref}`reachability_getting_help`.
 
@@ -132,6 +134,15 @@ Look at the Traefik log as you add or remove relations:
 ```
 kubectl -n welcome-k8s logs pods/trfk-0 -c traefik -f
 ```
+
+The log points you back to one of the causes above. Look for errors such as:
+
+- `connection refused` or `no route to host`: Traefik cannot connect to the workload. See
+  {ref}`reachability_exposed`.
+- `x509: certificate is valid for ..., not ...`: the certificate doesn't match the name Traefik
+  uses. See {ref}`reachability_san`.
+- `x509: certificate signed by unknown authority`: Traefik doesn't trust the CA. See
+  {ref}`reachability_ca`.
 
 (reachability_getting_help)=
 
