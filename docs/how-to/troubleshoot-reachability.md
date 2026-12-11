@@ -125,10 +125,10 @@ root@trfk-0:/# echo | openssl s_client -connect am-0.am-endpoints.welcome-k8s.sv
 Verification: OK
 ```
 
-If the output is `Verification error: unable to get local issuer certificate` (return code 20),
-Traefik doesn't trust the CA. Other errors, for example `Name or service not known` or `connection
-refused`, indicate a different problem: DNS or connectivity. Check the Traefik log before changing the
-certificate integration. If Traefik doesn't trust the CA, integrate it with the same certificate
+If the output is `Verification error: unable to verify the first certificate` or
+`Verification error: unable to get local issuer certificate`, Traefik doesn't trust the CA. Other
+errors, for example `Name or service not known` or `connection refused`, indicate a different
+problem: DNS or connectivity. Check the Traefik log before changing the certificate integration. If Traefik doesn't trust the CA, integrate it with the same certificate
 provider as the workload, or provide the CA to Traefik with the `receive-ca-cert` relation. See
 {ref}`explanation_tls` if you need background on how Traefik handles TLS.
 
@@ -158,12 +158,12 @@ kubectl -n welcome-k8s logs pods/trfk-0 -c traefik -f
 
 The log points you back to one of the causes above. Look for errors such as:
 
-- `connection refused` or `no route to host`: Traefik cannot connect to the workload. See
-  {ref}`reachability_exposed`.
-- `x509: certificate is valid for ..., not ...`: the certificate doesn't match the name Traefik
-  uses. See {ref}`reachability_san`.
-- `x509: certificate signed by unknown authority`: Traefik doesn't trust the CA. See
-  {ref}`reachability_ca`.
+- `502 Bad Gateway` caused by `connect: connection refused` or `no route to host`: Traefik cannot
+  connect to the workload. See {ref}`reachability_exposed`.
+- `500 Internal Server Error` caused by `x509: certificate is valid for ..., not ...`: the
+  certificate doesn't match the name Traefik uses. See {ref}`reachability_san`.
+- `500 Internal Server Error` caused by `x509: certificate signed by unknown authority`: Traefik
+  doesn't trust the CA. See {ref}`reachability_ca`.
 
 (reachability_getting_help)=
 
