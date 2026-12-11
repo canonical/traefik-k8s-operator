@@ -57,12 +57,28 @@ Traefik: report it to the charm's maintainers, and see {ref}`how_to_integrate` i
 By default, Traefik uses deterministic paths to all proxied endpoints, such as `http://<traefik ip>/model_name-app_name`.
 
 A `404 page not found` or broken links and assets usually mean that the workload doesn't know
-about this prefix. Check that the workload serves under the prefix, or that the charm asks Traefik
-to strip it:
+about this prefix. To check whether the workload serves under the prefix, request it from inside
+its own container, bypassing Traefik:
 
 ```bash
-curl -i http://<traefik ip>/model_name-app_name/
+juju ssh --container <workload container> <app>/0 bash
+curl -i http://localhost:<workload port>/<model_name>-<app_name>/
 ```
+
+If the workload container doesn't have `curl`, run the command from the charm container
+(`juju ssh <app>/0`) instead. The container's `localhost` is shared with the workload, so the same
+URL works.
+
+Compare the result with the request without the prefix:
+
+```bash
+curl -i http://localhost:<workload port>/
+```
+
+- If the request with the prefix succeeds, the workload serves under the prefix. The problem is
+  elsewhere: continue with the next causes.
+- If only the request without the prefix succeeds, the workload doesn't know about the prefix.
+  Either configure the workload to serve under it, or have the charm ask Traefik to strip it.
 
 If you don't maintain the charm, report the problem to its maintainers. If you do, either
 configure the workload with the prefix or set the `strip_prefix` argument of the ingress
