@@ -21,10 +21,10 @@ you expect. If Traefik has no external address at all, see
 
 This guide goes through the most common causes, in this order:
 
-1. {ref}`The workload is correctly exposed <reachability_exposed>`
-2. {ref}`The ingress path prefix is handled correctly <reachability_prefix>`
-3. {ref}`The workload's certificate has the correct SAN DNS <reachability_san>`
-4. {ref}`Traefik trusts the CA that signed the workload's certificate <reachability_ca>`
+1. {ref}`The workload isn't correctly exposed <reachability_exposed>`
+2. {ref}`The workload doesn't handle the ingress path prefix <reachability_prefix>`
+3. {ref}`The workload's certificate doesn't have the correct SAN DNS <reachability_san>`
+4. {ref}`Traefik doesn't trust the CA that signed the workload's certificate <reachability_ca>`
 
 Steps 3 and 4 apply only if your workload serves HTTPS. If none of these causes explains the
 failure, {ref}`inspect Traefik's log <reachability_logs>`. If your charm is under development, see
@@ -33,7 +33,7 @@ steps help, see {ref}`reachability_getting_help`.
 
 (reachability_exposed)=
 
-## Workload is correctly exposed
+## Expose the workload correctly
 
 `juju ssh` into the charm container and run `ss -tulpn`. Find your app's port in the list and make sure it is not bound to a particular IP, e.g. 
 
@@ -58,7 +58,7 @@ Traefik: report it to the charm's maintainers, and see {ref}`how_to_integrate` i
 
 (reachability_prefix)=
 
-## Ingress path prefix is handled correctly
+## Handle the ingress path prefix
 
 By default, Traefik uses deterministic paths to all proxied endpoints, such as `http://<traefik ip>/model_name-app_name`.
 
@@ -91,7 +91,7 @@ library. See {ref}`how_to_integrate`.
 
 (reachability_san)=
 
-## Workload's certificate has the correct SAN DNS
+## Fix the workload's certificate SAN DNS
 
 To avoid using `insecureSkipVerify` in Traefik configuration, the URL specified in the Traefik configuration must match the DNS in the certificate.
 
@@ -112,7 +112,7 @@ certificate provider is integrated with it. Ask the charm's maintainers if it do
 
 (reachability_ca)=
 
-## Traefik trusts the CA that signed the workload's certificate
+## Make Traefik trust the workload's CA
 
 To avoid using `insecureSkipVerify` in Traefik configuration, Traefik must trust the CA that signed the proxied app's certificate.
 
@@ -174,7 +174,7 @@ The log points you back to one of the causes above. Look for errors such as:
 
 (reachability_getting_help)=
 
-## Getting help
+## Get help
 
 If the problem persists,
 [file an issue](https://github.com/canonical/traefik-k8s-operator/issues) or ask for help on the

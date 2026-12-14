@@ -39,7 +39,7 @@ help, see {ref}`gateway_getting_help`.
 
 (gateway_no_trust)=
 
-## Traefik was deployed without `--trust`
+## Grant Traefik cluster permissions
 
 Traefik manages its own `LoadBalancer` Kubernetes service, which requires elevated
 (cluster-scoped) Kubernetes permissions. If Traefik is deployed without the `--trust` flag (or
@@ -66,7 +66,7 @@ juju trust <traefik> --scope=cluster
 
 (gateway_lb_disabled)=
 
-## The load balancer isn't enabled
+## Enable the load balancer
 
 The Canonical Kubernetes load balancer is not enabled by default.
 
@@ -95,7 +95,7 @@ juju config k8s load-balancer-enabled=true load-balancer-l2-mode=true load-balan
 
 (gateway_no_external_ip)=
 
-## No external IP address is assigned to the Traefik service
+## Assign an external IP to the Traefik service
 
 Check whether the Traefik service has an external IP assigned to it:
 
@@ -115,7 +115,7 @@ Depending on what you see:
 
 (gateway_no_ip_in_pool)=
 
-## No available IP in the address pool
+## Free or add an IP in the address pool
 
 This frequently happens when the load balancer has only one IP in its range but you deployed two instances of Traefik, or Traefik is forcefully removed (`--force --no-wait`) and then a new Traefik app is deployed immediately after.
 
@@ -151,7 +151,7 @@ Fix it by freeing an address or by giving the load balancer a larger range:
 
 (gateway_verification)=
 
-## Verification
+## Verify the Traefik address
 
 Verify that the Traefik Kubernetes service now has been assigned an external IP:
 
@@ -180,7 +180,7 @@ If Traefik now has an address but requests still fail, see {ref}`how_to_troubles
 
 (gateway_getting_help)=
 
-## Getting help
+## Get help
 
 If the problem persists,
 [file an issue](https://github.com/canonical/traefik-k8s-operator/issues) or ask for help on the
