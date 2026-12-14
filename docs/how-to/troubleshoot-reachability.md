@@ -46,6 +46,8 @@ Local Address:Port
 Also make sure Kubernetes has your ports listed as ClusterIP, for example:
 
 ```{terminal}
+:scroll:
+
 kubectl -n welcome-k8s get svc         
 
 NAME    TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)                                                   AGE
