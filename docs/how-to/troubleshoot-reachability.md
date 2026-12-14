@@ -14,7 +14,6 @@ After integrating Traefik to your charm, you may encounter reachability errors s
 - 502 Bad Gateway
 - 404 page not found
 
-## Overview
 
 These errors usually mean that Traefik cannot reach your workload, or cannot serve it at the URL
 you expect. If Traefik has no external address at all, see
