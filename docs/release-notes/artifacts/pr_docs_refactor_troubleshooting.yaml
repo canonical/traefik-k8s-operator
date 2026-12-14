@@ -13,7 +13,7 @@ changes:
       pr:
         - https://github.com/canonical/traefik-k8s-operator/pull/816
       related_doc:
-        - https://documentation.ubuntu.com/traefik-k8s-charm/latest/how-to/troubleshoot-gateway-address-unavailable/
-        - https://documentation.ubuntu.com/traefik-k8s-charm/latest/how-to/troubleshoot-reachability/
+        - https://canonical.com/juju/docs/traefik-k8s-charm/latest/how-to/troubleshoot-gateway-address-unavailable/
+        - https://canonical.com/juju/docs/traefik-k8s-charm/latest/how-to/troubleshoot-reachability/
     visibility: public
     highlight: false
