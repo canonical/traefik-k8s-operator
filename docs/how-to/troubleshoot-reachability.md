@@ -116,8 +116,8 @@ certificate provider is integrated with it. Ask the charm's maintainers if it do
 
 To avoid using `insecureSkipVerify` in Traefik configuration, Traefik must trust the CA that signed the proxied app's certificate.
 
-Traefik trusts the CAs in the container's system certificate store, which the charm updates with the
-CAs it receives. Shell into the Traefik workload container and check that the certificate presented
+Traefik trusts the certificate authorities (CA) in the container's system certificate store, which the
+charm updates with the CA certificates it receives. Shell into the Traefik workload container and check that the certificate presented
 by the workload verifies against it:
 
 ```{terminal}
