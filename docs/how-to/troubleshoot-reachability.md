@@ -1,3 +1,9 @@
+---
+myst:
+  html_meta:
+    "description lang=en": "Learn how to troubleshoot reachability issues in your Traefik charm deployment."
+---
+
 (how_to_troubleshoot_reachability)=
 
 # How to troubleshoot reachability
