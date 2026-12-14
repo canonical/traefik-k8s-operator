@@ -6,7 +6,7 @@
 
 <!-- vale Canonical.007-Headings-sentence-case = YES -->
 
-Whenever Traefik is used to ingress your Kubernetes workloads, you risk encountering the dreaded
+Whenever Traefik is used to ingress your Kubernetes workloads, you risk encountering the
 "Gateway Address Unavailable" message. This message means that Traefik has not been given an
 external IP address by Kubernetes, so it cannot tell other applications where it can be reached.
 This guide helps you find the cause and fix it.
