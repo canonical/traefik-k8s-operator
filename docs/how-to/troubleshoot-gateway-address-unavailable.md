@@ -2,6 +2,16 @@
 
 <!-- vale Canonical.007-Headings-sentence-case = NO -->
 
+---
+myst:
+  html_meta:
+    "description lang=en": "Learn how to debug your Traefik charm deployment when the gateway address is unavailable."
+---
+
+<!-- vale Canonical.007-Headings-sentence-case = NO -->
+
+(how_to_troubleshoot_gateway_address_unavailable)=
+
 # How to troubleshoot "Gateway Address Unavailable"
 
 <!-- vale Canonical.007-Headings-sentence-case = YES -->
