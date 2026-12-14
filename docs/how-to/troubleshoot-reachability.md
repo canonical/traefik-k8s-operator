@@ -28,7 +28,7 @@ This guide goes through the most common causes, in this order:
 4. {ref}`Traefik trusts the CA that signed the workload's certificate <reachability_ca>`
 
 Steps 3 and 4 apply only if your workload serves HTTPS. If none of these causes explains the
-failure, {ref}`inspect Traefik's log <reachability_logs>`. If you develop the charm, see
+failure, {ref}`inspect Traefik's log <reachability_logs>`. If your charm is under development, see
 {ref}`how_to_integrate` for how to make your workload reachable behind Traefik. If none of these
 steps help, see {ref}`reachability_getting_help`.
 
