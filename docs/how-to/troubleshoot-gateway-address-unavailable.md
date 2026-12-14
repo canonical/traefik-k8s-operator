@@ -129,7 +129,7 @@ Check with:
 kubectl get ipaddresspool -n metallb-system -o yaml && kubectl get all -n metallb-system
 ```
 
-To see which services already hold an address:
+To see which services already hold an address, run:
 
 ```bash
 kubectl get svc -A | grep LoadBalancer
