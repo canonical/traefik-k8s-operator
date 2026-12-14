@@ -1,7 +1,3 @@
-(how_to_troubleshoot_gateway_address_unavailable)=
-
-<!-- vale Canonical.007-Headings-sentence-case = NO -->
-
 ---
 myst:
   html_meta:
