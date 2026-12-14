@@ -160,6 +160,8 @@ Fix it by freeing an address or by giving the load balancer a larger range:
 Verify that the Traefik Kubernetes service now has been assigned an external IP:
 
 ```{terminal}
+:scroll:
+
 kubectl get services -A
 
 NAMESPACE         NAME                     TYPE           CLUSTER-IP       EXTERNAL-IP                 PORT(S)
