@@ -148,7 +148,9 @@ juju ssh --container traefik trfk/0 /charm/bin/pebble changes traefik
 
 ID   Status  Spawn               Ready               Summary
 1    Done    today at 13:20 UTC  today at 13:20 UTC  Replan service "traefik"
+```
 
+```{terminal}
 juju ssh --container traefik trfk/0 /charm/bin/pebble tasks 1        
 
 Status  Spawn               Ready               Summary
