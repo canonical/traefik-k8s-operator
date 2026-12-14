@@ -121,12 +121,7 @@ Depending on what you see:
 
 ## No available IP in the address pool
 
-The number of services requiring a `LoadBalancer` IP address is higher than the number of IP
-addresses allocated to the load balancer pool.
-
-This frequently happens when:
-
-- The load balancer has only one IP in its range but you deployed two instances of Traefik, or Traefik is forcefully removed (`--force --no-wait`) and then a new Traefik app is deployed immediately after.
+This frequently happens when the load balancer has only one IP in its range but you deployed two instances of Traefik, or Traefik is forcefully removed (`--force --no-wait`) and then a new Traefik app is deployed immediately after.
 
 Check with:
 
