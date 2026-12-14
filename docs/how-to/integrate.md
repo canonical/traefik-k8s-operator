@@ -1,3 +1,9 @@
+---
+myst:
+  html_meta:
+    "description lang=en": "Learn how to modify your charm so that it can integrate with the Traefik charm."
+---
+
 (how_to_integrate)=
 
 # How to integrate your charm to Traefik
