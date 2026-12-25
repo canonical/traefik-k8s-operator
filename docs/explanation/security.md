@@ -35,6 +35,13 @@ If Traefik serves HTTP, the traffic between Traefik and the clients will be unen
 
 The Traefik charm supports [BasicAuth](https://doc.traefik.io/traefik/reference/routing-configuration/http/middlewares/basicauth/).
 
+With the experimental ForwardAuth integration, Traefik 2.11 forwards selected
+headers from a successful authorization check to the protected application.
+It drops any `Set-Cookie` headers from that response, so the browser keeps its
+old session cookie. When using OAuth2 Proxy, keep cookie refresh disabled. If
+the application requires a forwarded ID token, configure the proxy session to
+expire before that token so the next request starts a new login.
+
 #### Best practices
 
 - Consider {ref}`enabling BasicAuth <how_to_enable_basicauth>` if you want access to the backend workloads to be authenticated. Alternatively, [ForwardAuth](https://doc.traefik.io/traefik/reference/routing-configuration/http/middlewares/forwardauth/) can also be enabled as an experimental feature.
