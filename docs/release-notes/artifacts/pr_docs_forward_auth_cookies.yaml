@@ -5,7 +5,8 @@ changes:
     type: minor
     description: Explained how to configure OAuth2 Proxy sessions behind Traefik 2.11.
     urls:
-      pr: []
+      pr:
+        - https://github.com/canonical/traefik-k8s-operator/pull/821
       related_doc:
         - https://canonical.com/juju/docs/traefik-k8s-charm/latest/explanation/security/
       related_issue:
