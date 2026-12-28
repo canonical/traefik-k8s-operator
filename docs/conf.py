@@ -43,7 +43,7 @@ ogp_site_name = project
 ogp_image = "https://assets.ubuntu.com/v1/cc828679-docs_illustration.svg"
 
 # Product favicon; shown in bookmarks, browser tabs, etc.
-
+html_favicon = "https://assets.ubuntu.com/v1/49a1a858-favicon-32x32.png"
 
 # The theme for the HTML output
 html_theme = "ulwazi"
@@ -51,8 +51,16 @@ html_theme = "ulwazi"
 # Dictionary of values to pass into the Sphinx context for all pages:
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#confval-html_context
 html_context = {
-    # Product page URL; can be different from product docs URL
+    # Documentation home page URL; links the project name in the header.
+    # Leave empty to link to the documentation root instead.
     "product_page": "charmhub.io/traefik-k8s",
+    # Additional top-level header links; each requires both a name and a URL.
+    # For example, link a Charmhub page with "Charmhub" and
+    # "https://charmhub.io/<charm>".
+    "link1_name": "",
+    "link1_URL": "",
+    "link2_name": "",
+    "link2_URL": "",
     # Discourse instance URL
     "discourse": "https://discourse.charmhub.io/",
     # Your Mattermost channel URL
