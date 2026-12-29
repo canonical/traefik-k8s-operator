@@ -1,0 +1,15 @@
+version_schema: 2
+changes:
+  - title: Added executable tutorial outputs
+    author: yhaliaw
+    type: minor
+    description: |
+      Executed the Traefik tutorial in CI and displayed the resulting command
+      output in the published documentation.
+    urls:
+      pr:
+        - https://github.com/canonical/traefik-k8s-operator/pull/822
+      related_doc:
+        - https://canonical.com/juju/docs/traefik-k8s-charm/latest/tutorial/basic-deployment/
+    visibility: public
+    highlight: false
