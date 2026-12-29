@@ -2,6 +2,10 @@
 
 # Changelog
 
+## 2026-12-29
+
+- docs: Execute the tutorial in CI and display its outputs in the published documentation.
+
 All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).

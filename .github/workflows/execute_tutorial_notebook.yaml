@@ -1,0 +1,30 @@
+name: Execute Tutorial Notebook
+
+on:
+  pull_request:
+  schedule:
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+
+jobs:
+  execute:
+    permissions:
+      contents: read
+      issues: write
+    uses: canonical/doc-exec/.github/workflows/execute-notebooks.yaml@v0.3.0
+    with:
+      runs-on: ubuntu-26.04
+      # Keep the original failure status while collecting cluster diagnostics.
+      build-command: |
+        if make html; then
+          exit 0
+        else
+          result=$?
+          echo '::group::Kubernetes networking diagnostics'
+          ip -4 route || true
+          sudo k8s status || true
+          sudo k8s kubectl -n kube-system get pods,services,endpoints -o wide || true
+          sudo k8s kubectl -n kube-system get events --sort-by=.lastTimestamp | tail -n 40 || true
+          echo '::endgroup::'
+          exit "$result"
+        fi

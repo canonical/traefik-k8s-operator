@@ -1,0 +1,16 @@
+name: Publish Tutorial Notebook
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  publish:
+    permissions:
+      contents: write
+      actions: read
+      pull-requests: read
+    uses: canonical/doc-exec/.github/workflows/publish-notebooks.yaml@v0.3.0
+    with:
+      execute-workflow-file: execute_tutorial_notebook.yaml
