@@ -1,0 +1,16 @@
+name: Execute Tutorial Notebook
+
+on:
+  pull_request:
+  schedule:
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+
+jobs:
+  execute:
+    permissions:
+      contents: read
+      issues: write
+    uses: canonical/doc-exec/.github/workflows/execute-notebooks.yaml@v0.3.0
+    with:
+      runs-on: ubuntu-26.04

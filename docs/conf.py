@@ -201,6 +201,7 @@ linkcheck_retries = 3
 extensions = [
     "ulwazi",
     "myst_parser",
+    "doc_exec",
     "sphinx_design",
     "sphinx_rerediraffe",
     "sphinx_reredirects",
@@ -227,6 +228,19 @@ extensions = [
 # treated as the {mermaid} directive, instead of requiring that directive
 # syntax explicitly.
 myst_fence_as_directive = {"mermaid"}
+
+doc_exec_repo = "canonical/traefik-k8s-operator"
+doc_exec_execute_workflow = "execute_tutorial_notebook.yaml"
+
+
+def _notebook_source_link(app, pagename, templatename, context, doctree):
+    """Point Ulwazi's source links at notebooks rather than the default suffix."""
+    if pagename in app.env.found_docs and str(app.env.doc2path(pagename)).endswith(".ipynb"):
+        context["page_source_suffix"] = ".ipynb"
+
+
+def setup(app):
+    app.connect("html-page-context", _notebook_source_link)
 
 # Excludes files or directories from processing
 exclude_patterns = [
