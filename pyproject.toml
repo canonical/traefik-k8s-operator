@@ -27,6 +27,7 @@ dependencies = [
 [project.optional-dependencies]
 dev = [
     "black",
+    "hypothesis ; python_version >= '3.9'",
     "ruff",
     "pytest-subtests",
     "coverage[toml]",
